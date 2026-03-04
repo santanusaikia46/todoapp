@@ -16,8 +16,13 @@ export function AuthProvider({ children }) {
             .finally(() => setLoading(false));
     }, []);
 
+    const logout = async () => {
+        await API.post("/auth/logout");
+        setUser(null);
+    };
+
     return (
-        <AuthContext.Provider value={{ user, setUser, loading }}>
+        <AuthContext.Provider value={{ user, setUser, loading, logout }}>
             {children}
         </AuthContext.Provider>
     );

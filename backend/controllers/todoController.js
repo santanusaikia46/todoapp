@@ -40,7 +40,7 @@ export const updateTodo = async (req, res) => {
     if (!todo) return res.status(404).json({ message: "Todo not found" });
 
     Object.assign(todo, req.body);
-    checkEscalation(todo);
+    // checkEscalation(todo);
     await todo.save();
     res.json(todo);
 };

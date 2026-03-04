@@ -56,10 +56,17 @@
 import Link from "next/link";
 import { useAuth } from "../lib/auth";
 import Dashboard from "./dashboard/page";
+import { useEffect } from "react";
+import { useRouter } from "next/navigation";
 import loadConfig from "next/dist/server/config";
 
 export default function Home() {
   const {user, loading} = useAuth();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (user) router.push("/dashboard");
+  }, [user]);
 
   if (loading) return <div>Loading...</div>;
 

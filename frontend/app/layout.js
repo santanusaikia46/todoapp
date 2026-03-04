@@ -9,7 +9,13 @@ export default function RootLayout({ children }) {
     return (
         <html lang="en">
             <body>
-                <AuthProvider>{children}</AuthProvider>
+                <div className="header">
+                    <AuthProvider>
+                        <div className="container">
+                            {children}
+                        </div>
+                    </AuthProvider>
+                </div>
             </body>
         </html>
     );

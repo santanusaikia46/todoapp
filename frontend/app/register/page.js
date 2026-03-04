@@ -9,12 +9,12 @@ export default function Register() {
 
     const submit = async () => {
         await API.post("/auth/register", form);
-        router.push("/");
+        router.push("/login");
     };
 
     return (
-        <div>
-            <h1>Register</h1>
+        <div className="auth-card">
+            <h2>Register</h2>
             <input placeholder="Name" onChange={(e)=>setForm({...form, name:e.target.value})}/>
             <input placeholder="Email" onChange={(e)=>setForm({...form, email:e.target.value})}/>
             <input placeholder="Password" type="password" onChange={(e)=>setForm({...form, password:e.target.value})}/>
